@@ -1,6 +1,10 @@
 #!/bin/sh
 set -eu
 
+# These are dedicated Docker volumes, never the project or host config.
+# Existing volumes may have been created with a different container UID.
+sudo chown -R "$(id -u):$(id -g)" "$HOME/.local" "$HOME/.config/gh"
+
 # The config directory is temporary: start with a fresh copy on every start.
 cp -RL /seed/. "$HOME/.config/opencode/"
 chmod -R u+rwX "$HOME/.config/opencode"

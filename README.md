@@ -60,6 +60,9 @@ desired.
 - `opencode-data` persists `~/.local`, including OpenCode state and auth;
   `gh-config` persists GitHub CLI authentication. `down -v` deletes these
   volumes, but not the workspace or host configuration.
+- At startup the devbox sets ownership of those two volume directories to the
+  container user, including their contents. It does not change the workspace or
+  the read-only host configuration.
 - Previous versions used `opencode-config` and `agent-skills` volumes. They
   are no longer mounted or automatically deleted; copy out any container-only
   changes you want to keep. Skills should be in the synced host config.
