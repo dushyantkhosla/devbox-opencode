@@ -18,7 +18,7 @@ docker compose -f devbox.compose.yml up --build -d
 docker compose -f devbox.compose.yml exec opencode-devbox tmux new-session -A -s dev
 ```
 
-Startup guidance is available with `docker compose -f devbox.compose.yml logs opencode-devbox`.
+Guidance appears when an interactive Zsh shell starts, including inside tmux.
 
 In the container, sign into GitHub once per Compose project's `gh-config`
 volume:
