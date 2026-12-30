@@ -1,0 +1,43 @@
+services:
+    opencode-devbox:
+        build:
+            context: .devbox
+            dockerfile: Dockerfile
+            args:
+                USER_UID: ${HOST_UID:-1000}
+                USER_GID: ${HOST_GID:-1000}
+        image: opencode-devbox:latest
+        init: true
+        restart: unless-stopped
+        # To avoid Playwright, Chromium failures
+        shm_size: "1gb"
+        stdin_open: true
+        tty: true
+        working_dir: /workspace
+        environment:
+            GIT_USER_NAME: ${GIT_USER_NAME:-}
+            GIT_USER_EMAIL: ${GIT_USER_EMAIL:-}
+            OPENCODE_PORT: ${OPENCODE_PORT:-4096}
+            OPENCODE_SERVER_PASSWORD: ${OPENCODE_SERVER_PASSWORD:-}
+            OPENCODE_API_KEY: ${OPENCODE_API_KEY:-}
+            # Ghostty/Kitty compatibility
+            TERM: xterm-256color
+        ports:
+            - "${OPENCODE_PORT:-4096}:${OPENCODE_PORT:-4096}"
+        volumes:
+            - "${HOST_WORKSPACE:-.}:/workspace"
+            - opencode-data:/home/node/.local
+            - gh-config:/home/node/.config/gh
+            -
+                type: bind
+                source: "${HOME:?HOME must be set}/.config/opencode"
+                target: /seed
+                read_only: true
+                bind:
+                    create_host_path: false
+        tmpfs:
+            - /home/node/.config/opencode:uid=${HOST_UID:-1000},gid=${HOST_GID:-1000},mode=0700
+
+volumes:
+    opencode-data:
+    gh-config:
